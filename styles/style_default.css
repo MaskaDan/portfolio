@@ -41,10 +41,16 @@ body.dev-mode {
     margin: 0 12px;
 }
 
-#main-logo-title {
+.logo-title-des,
+.logo-title-dev {
     height: 60px;
     margin: 0 12px;
 }
+
+.logo-title-dev { display: none; }
+body.dev-mode .logo-title-des { display: none; }
+body.dev-mode .logo-title-dev { display: inline; }
+
 
 #content {
     display: flex;
