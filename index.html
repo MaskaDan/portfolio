@@ -11,20 +11,29 @@
     <meta name="twitter:title" content="Портфолио MaskaDan">
     <meta name="twitter:description" content="Описание и бе-бе-бе">
     <meta name="twitter:image" content="https://maskadan.ru/og-preview.png">
-    <link rel="stylesheet" href="styles\style_default.css">
+    <link rel="stylesheet" href="styles/style_default.css">
   </head>
 <!-- Основной код -->
   <body>
     <!-- Шапка страницы-->
-    <div id="header-main-page"> 
-      <img id="main-logo" src="resources/SVGs/logo_maskadan.svg">
-      <img id="main-logo-title" src="resources/SVGs/logo_maskadan_title.svg">
+    <div id="header-main-page">
+      <div>
+        <img id="main-logo" src="resources/SVGs/logo_maskadan.svg" alt="Логотип MaskaDan">
+        <img id="main-logo-title" src="resources/SVGs/logo_maskadan_title.svg" alt="MaskaDan">
+      </div>
+
+      <div id="themeSwitcher" class="switcher">
+        <div class="switcher-pill"></div>
+        <div class="switcher-option opt-des">Des</div>
+        <div class="switcher-option opt-dev">Dev</div>
+      </div>
     </div>
     <div id="content">
       <div id="main-content">
         <div id="main-content-title">Работы</div>
       </div>
     </div>
-    
-    <script scr="script.js"></script>
+
+    <script src="script.js"></script>
   </body>
+</html>
