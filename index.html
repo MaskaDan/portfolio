@@ -1,38 +1,109 @@
 <!DOCTYPE html>
-
 <html lang="ru">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Главное меню // MaskaDan \\</title>
-    <meta name="author" content="MaskaDan // Кокаровцев Данил">
-    <meta name="description" content="Портфолио MaskaDan // Графический Дизайн // Разработка игр">
+    <meta name="author" content="MaskaDan // Кокаровцев Данил" />
+    <meta name="description" content="Портфолио MaskaDan // Графический Дизайн // Разработка игр" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Портфолио MaskaDan">
-    <meta name="twitter:description" content="Описание и бе-бе-бе">
-    <meta name="twitter:image" content="https://maskadan.ru/og-preview.png">
-    <link rel="stylesheet" href="styles/style_default.css">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Портфолио MaskaDan" />
+    <meta name="twitter:description" content="Описание и бе-бе-бе" />
+    <meta name="twitter:image" content="https://maskadan.ru/og-preview.png" />
+
+    <link rel="stylesheet" href="styles/style_default.css" />
   </head>
-<!-- Основной код -->
-  <body>
-    <!-- Шапка страницы-->
-    <div id="header-main-page">
-      <div>
-        <img id="main-logo" src="resources/SVGs/logo_maskadan.svg" alt="Логотип MaskaDan">
-        <img id="main-logo-title-des" class="logo-title-des" src="resources/SVGs/logo_maskadan_title_des.svg" alt="MaskaDan">
-        <img id="main-logo-title-dev" class="logo-title-dev" src="resources/SVGs/logo_maskadan_title_dev.svg" alt="MaskaDan">
-      </div>
+  <body data-mode="des">
+    <div class="page-wrapper">
+      <!-- Шапка -->
+      <header class="site-header">
+        <div class="brand">
+          <div class="logo-box">
+            <!-- Замени путь на свой логотип -->
+            <img
+              src="assets/logo.png"
+              alt="MaskaDan Logo"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');"
+            />
+            <span class="placeholder-label">LOGO</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">MASKADAN</span>
+            <span class="brand-subtitle">PORTFOLIO</span>
+          </div>
+        </div>
 
-      <div id="themeSwitcher" class="switcher">
-        <div class="switcher-pill"></div>
-        <div class="switcher-option opt-des">Des</div>
-        <div class="switcher-option opt-dev">Dev</div>
-      </div>
-    </div>
-    <div id="content">
-      <div id="main-content">
-        <div id="main-content-title">Работы</div>
-      </div>
+        <!-- Пилюля-переключатель DEV / DES -->
+        <button
+          id="modeToggle"
+          class="mode-switch"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-label="Переключить режим между разработкой и дизайном"
+        >
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <span class="switch-label label-dev">DEV</span>
+          <span class="switch-label label-des">DES</span>
+        </button>
+      </header>
+
+      <!-- Основной контент -->
+      <main class="site-main">
+        <!-- Левая колонка: аватарка и краткая информация -->
+        <aside class="profile-col">
+          <div class="avatar-box">
+            <!-- Замени путь на свою аватарку -->
+            <img
+              src="assets/avatar.jpg"
+              alt="Аватар MaskaDan"
+              onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');"
+            />
+            <span class="placeholder-label">IMAGE</span>
+          </div>
+
+          <div class="profile-bio">
+            <p id="bioText"></p>
+          </div>
+        </aside>
+
+        <!-- Правая колонка: заголовок, фильтр и сетка работ -->
+        <section class="works-col">
+          <div class="works-topbar">
+            <h1 id="sectionTitle" class="works-title">WORKS [DESIGNER]</h1>
+
+            <div class="filter-wrapper">
+              <button
+                id="filterToggleBtn"
+                class="filter-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="filterPanel"
+              >
+                <span>FILTER</span>
+                <span id="filterCount" class="filter-count" hidden></span>
+              </button>
+
+              <!-- Выпадающая панель фильтра по тегам -->
+              <div id="filterPanel" class="filter-panel" hidden>
+                <div class="filter-panel-header">
+                  <span>ТЕГИ</span>
+                  <button id="clearFiltersBtn" class="filter-clear-btn" type="button">
+                    СБРОСИТЬ
+                  </button>
+                </div>
+                <div id="filterTagsList" class="filter-tags-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="worksGrid" class="works-grid" aria-live="polite"></div>
+          <p id="emptyState" class="empty-state" hidden>
+            По выбранным тегам работ пока нет.
+          </p>
+        </section>
+      </main>
     </div>
 
     <script src="script.js"></script>
